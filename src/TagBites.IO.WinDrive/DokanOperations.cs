@@ -139,7 +139,7 @@ internal class DokanOperations : IDokanOperations
         var context = info.Context as FileContext;
         CleanupContext(info);
 
-        if (info.DeleteOnClose && context?.Link is { } link)
+        if (info.DeletePending && context?.Link is { } link)
             link.Delete();
     }
     public void CloseFile(string filename, IDokanFileInfo info)
