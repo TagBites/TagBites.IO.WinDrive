@@ -56,19 +56,6 @@
     <PackageReference Include="DokanNet" Version="2.3.0.3" />
   </ItemGroup>
 
-  <!-- Usings -->
-  <ItemGroup>
-    <Using Include="System" />
-    <Using Include="System.Collections" />
-    <Using Include="System.Collections.Generic" />
-    <Using Include="System.IO" />
-    <Using Include="System.Linq" />
-    <Using Include="System.Threading" />
-    <Using Include="System.Threading.Tasks" />
-    <Using Include="TagBites.Utils" />
-    <Using Include="JetBrains.Annotations" />
-  </ItemGroup>
-
   <!-- Code -->
   <ItemGroup Condition="'$(Configuration)' != 'Debug'" >
     <Compile Remove="Program.cs" />
