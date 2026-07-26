@@ -21,7 +21,7 @@ public class WinDriveAccessDenyFileCollection : HashSet<string>
     }
 
     /// <summary>
-    /// Add files specific for Windows: AutoRun.inf, Thumbs.db 
+    /// Add files specific for Windows: AutoRun.inf, Thumbs.db
     /// and files specific for explorer.exe: folder.gif, folder.jpg, desktop.ini, Desktop.ini, AutoRun.inf, Thumbs.db.
     /// </summary>
     public WinDriveAccessDenyFileCollection AddWindowsFiles()
@@ -38,7 +38,7 @@ public class WinDriveAccessDenyFileCollection : HashSet<string>
 
     /// <summary>
     /// Add files for applications listed below.
-    /// Git: .git, .gitignore, locale.alias, messages.mo, HEAD, 
+    /// Git: .git, .gitignore, locale.alias, messages.mo, HEAD,
     /// Code: browser_init, browser_init.js, browser_init.json, browser_init.node.
     /// </summary>
     public WinDriveAccessDenyFileCollection AddCodeFiles()

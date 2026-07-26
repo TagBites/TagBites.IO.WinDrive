@@ -46,7 +46,7 @@ public sealed class WinDrive : IDisposable
     public WinDriveAccessDenyProcessCollection AccessDenyProcesses { get; } = new();
 
     /// <summary>
-    /// Get or sets whether the drive is mounted.  
+    /// Get or sets whether the drive is mounted.
     /// </summary>
     public bool IsMounted
     {
