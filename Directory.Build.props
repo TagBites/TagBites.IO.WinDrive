@@ -21,7 +21,7 @@
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 
-  <!-- Globalziation -->
+  <!-- Globalization -->
   <PropertyGroup>
     <NeutralLanguage>en-US</NeutralLanguage>
   </PropertyGroup>
