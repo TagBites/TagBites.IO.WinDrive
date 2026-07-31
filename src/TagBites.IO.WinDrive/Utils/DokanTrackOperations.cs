@@ -186,7 +186,7 @@ internal class DokanTrackOperations : IDokanOperations
             if (_result == NtStatus.NotImplemented || _owner._skipTrack.Contains(_method))
                 return;
 
-            if (_arguments?.EndsWith("\\") == true
+            if (_arguments?.EndsWith("\\", StringComparison.Ordinal) == true
                 || _method == "CreateFile" && _result == NtStatus.AccessDenied)
             {
                 return;
