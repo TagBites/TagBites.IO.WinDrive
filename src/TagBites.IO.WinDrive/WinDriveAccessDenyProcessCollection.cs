@@ -13,6 +13,14 @@ public class WinDriveAccessDenyProcessCollection : HashSet<string>
     /// </summary>
     public bool IsCaseSensitive { get; set; }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WinDriveAccessDenyProcessCollection"/> class.
+    /// </summary>
+    public WinDriveAccessDenyProcessCollection() { }
+    private WinDriveAccessDenyProcessCollection(IEqualityComparer<string> comparer)
+        : base(comparer)
+    { }
+
 
     /// <summary>Adds the specified element to a set.</summary>
     /// <param name="item">The element to add to the set.</param>
@@ -24,24 +32,18 @@ public class WinDriveAccessDenyProcessCollection : HashSet<string>
 
     internal bool AllowAccess(int processId)
     {
-        if (ProcessNameCache.Instance.GetName(processId) is { } processName)
-        {
-            if (!IsCaseSensitive)
-                processName = processName.ToLower();
-
-            return !Contains(processName);
-        }
-
-        return true;
+        return ProcessNameCache.Instance.GetName(processId) is not { } processName || !Contains(processName);
     }
 
-    internal WinDriveAccessDenyProcessCollection ToReadOnly()
+    internal WinDriveAccessDenyProcessCollection ToSnapshot()
     {
-        var items = new WinDriveAccessDenyProcessCollection { IsCaseSensitive = IsCaseSensitive };
+        var items = new WinDriveAccessDenyProcessCollection(IsCaseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase)
+        {
+            IsCaseSensitive = IsCaseSensitive
+        };
 
-        if (!IsCaseSensitive)
-            foreach (var item in this)
-                items.Add(item.ToLower());
+        foreach (var item in this)
+            items.Add(item);
 
         return items;
     }

@@ -11,6 +11,14 @@ public class WinDriveAccessDenyFileCollection : HashSet<string>
     /// </summary>
     public bool IsCaseSensitive { get; set; }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WinDriveAccessDenyFileCollection"/> class.
+    /// </summary>
+    public WinDriveAccessDenyFileCollection() { }
+    private WinDriveAccessDenyFileCollection(IEqualityComparer<string> comparer)
+        : base(comparer)
+    { }
+
 
     /// <summary>Adds the specified element to a set.</summary>
     /// <param name="item">The element to add to the set.</param>
@@ -59,21 +67,17 @@ public class WinDriveAccessDenyFileCollection : HashSet<string>
         return this;
     }
 
-    internal bool AllowAccess(string name)
+    internal bool AllowAccess(string name) => !Contains(name);
+
+    internal WinDriveAccessDenyFileCollection ToSnapshot()
     {
-        if (!IsCaseSensitive)
-            name = name.ToLower();
+        var items = new WinDriveAccessDenyFileCollection(IsCaseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase)
+        {
+            IsCaseSensitive = IsCaseSensitive
+        };
 
-        return !Contains(name);
-    }
-
-    internal WinDriveAccessDenyFileCollection ToReadOnly()
-    {
-        var items = new WinDriveAccessDenyFileCollection { IsCaseSensitive = IsCaseSensitive };
-
-        if (!IsCaseSensitive)
-            foreach (var item in this)
-                items.Add(item.ToLower());
+        foreach (var item in this)
+            items.Add(item);
 
         return items;
     }

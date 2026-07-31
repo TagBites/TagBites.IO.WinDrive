@@ -90,8 +90,8 @@ public sealed class WinDrive : IDisposable
             var operations = (IDokanOperations)new DokanOperations(_directory)
             {
                 Name = Name,
-                AccessDenyFiles = AccessDenyFiles.Count > 0 ? AccessDenyFiles.ToReadOnly() : null,
-                AccessDenyProcesses = AccessDenyProcesses.Count > 0 ? AccessDenyProcesses.ToReadOnly() : null,
+                AccessDenyFiles = AccessDenyFiles.Count > 0 ? AccessDenyFiles.ToSnapshot() : null,
+                AccessDenyProcesses = AccessDenyProcesses.Count > 0 ? AccessDenyProcesses.ToSnapshot() : null,
             };
             //operations = new Mirror("D:\\TestFiles");
             var dokanBuilder = new DokanInstanceBuilder(_dokan)
