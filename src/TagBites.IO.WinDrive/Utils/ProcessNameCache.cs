@@ -5,9 +5,9 @@ namespace TagBites.IO.Utils;
 
 internal class ProcessNameCache
 {
-    private static ProcessNameCache? s_instance;
+    private static readonly ProcessNameCache s_instance = new();
 
-    public static ProcessNameCache Instance => s_instance ??= new ProcessNameCache();
+    public static ProcessNameCache Instance => s_instance;
 
     private readonly ConcurrentDictionary<int, string> _processes = new();
 
@@ -25,8 +25,11 @@ internal class ProcessNameCache
             var process = Process.GetProcessById(id);
             var processName = process.ProcessName;
 
-            if (_processes.TryAdd(id, processName))
-                process.Exited += OnProcessOnExited;
+            process.EnableRaisingEvents = true;
+            process.Exited += OnProcessExited;
+
+            if (!_processes.TryAdd(id, processName))
+                process.Dispose();
 
             return processName;
         }
@@ -35,5 +38,11 @@ internal class ProcessNameCache
             return null;
         }
     }
-    private void OnProcessOnExited(object? sender, EventArgs eventArgs) => _processes.TryRemove(((Process)sender!).Id, out _);
+    private void OnProcessExited(object? sender, EventArgs eventArgs)
+    {
+        var process = (Process)sender!;
+
+        _processes.TryRemove(process.Id, out _);
+        process.Dispose();
+    }
 }
