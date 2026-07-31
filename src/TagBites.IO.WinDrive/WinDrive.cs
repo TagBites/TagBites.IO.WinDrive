@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using DokanNet;
+using DokanNet.Logging;
 
 namespace TagBites.IO;
 
@@ -92,7 +93,7 @@ public sealed class WinDrive : IDisposable
             DokanInit();
             // --
 
-            _dokan = new Dokan(null);
+            _dokan = new Dokan(new NullLogger());
 
             var operations = (IDokanOperations)new DokanOperations(_directory)
             {
