@@ -102,6 +102,7 @@ public sealed class WinDrive : IDisposable
                 AccessDenyProcesses = AccessDenyProcesses.Count > 0 ? AccessDenyProcesses.ToSnapshot() : null,
             };
             //operations = new Mirror("D:\\TestFiles");
+
             var dokanBuilder = new DokanInstanceBuilder(_dokan)
                 .ConfigureOptions(options =>
                 {
@@ -134,12 +135,12 @@ public sealed class WinDrive : IDisposable
     public void Dismount()
     {
         if (_dokanInstance != null)
-            try { _dokanInstance?.Dispose(); }
+            try { _dokanInstance.Dispose(); }
             catch { /* ignored */ }
             finally { _dokanInstance = null; }
 
         if (_dokan != null)
-            try { _dokan?.Dispose(); }
+            try { _dokan.Dispose(); }
             catch { /* ignored */ }
             finally { _dokan = null; }
     }
@@ -163,12 +164,12 @@ public sealed class WinDrive : IDisposable
 
     private static string GetDefaultMountPoint()
     {
-        var letter = DriveInfo.GetDrives().Where(x => x.Name.Length == 3).Select(x => char.ToUpper(x.Name[0])).ToHashSet();
-        if (!letter.Contains('V'))
+        var letters = DriveInfo.GetDrives().Where(x => x.Name.Length == 3).Select(x => char.ToUpperInvariant(x.Name[0])).ToHashSet();
+        if (!letters.Contains('V'))
             return "V:\\";
 
         for (var i = 'Z'; i > 'A'; i--)
-            if (!letter.Contains(i))
+            if (!letters.Contains(i))
                 return $"{i}:\\";
 
         throw new IOException("No driver letter is available.");

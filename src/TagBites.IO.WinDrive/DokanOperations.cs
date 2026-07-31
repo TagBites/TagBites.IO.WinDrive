@@ -258,7 +258,7 @@ internal class DokanOperations : IDokanOperations
 
                 if (stream.Length != file.Length && readBytes == 0 && stream.Position == stream.Length)
                 {
-                    Debug.WriteLine($"!!!!!!!!! Length mismatch s: {stream.Length}, f: {file.Length}.");
+                    Debug.WriteLine($"Length mismatch - stream: {stream.Length}, file: {file.Length}.");
                     return DokanResult.Unsuccessful;
                 }
             }
@@ -454,8 +454,16 @@ internal class DokanOperations : IDokanOperations
         return bufferLength;
     }
 
-    NtStatus IDokanOperations.FindStreams(string filename, out IList<FileInformation> streams, IDokanFileInfo info) { streams = Array.Empty<FileInformation>(); return DokanResult.NotImplemented; }
-    NtStatus IDokanOperations.GetFileSecurity(string fileName, out FileSystemSecurity? security, AccessControlSections sections, IDokanFileInfo info) { security = null; return DokanResult.NotImplemented; }
+    NtStatus IDokanOperations.FindStreams(string filename, out IList<FileInformation> streams, IDokanFileInfo info)
+    {
+        streams = Array.Empty<FileInformation>();
+        return DokanResult.NotImplemented;
+    }
+    NtStatus IDokanOperations.GetFileSecurity(string fileName, out FileSystemSecurity? security, AccessControlSections sections, IDokanFileInfo info)
+    {
+        security = null;
+        return DokanResult.NotImplemented;
+    }
     NtStatus IDokanOperations.SetFileSecurity(string fileName, FileSystemSecurity security, AccessControlSections sections, IDokanFileInfo info) => DokanResult.NotImplemented;
     NtStatus IDokanOperations.LockFile(string filename, long offset, long length, IDokanFileInfo info) => DokanResult.NotImplemented;
     NtStatus IDokanOperations.UnlockFile(string filename, long offset, long length, IDokanFileInfo info) => DokanResult.NotImplemented;

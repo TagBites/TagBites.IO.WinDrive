@@ -49,5 +49,3 @@ internal class FileContext : IDisposable
         }
     }
 }
-
-

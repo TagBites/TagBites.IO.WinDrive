@@ -136,7 +136,7 @@ internal class DokanTrackOperations : IDokanOperations
         using var track = TrackFile(info, fileName);
         return track.Result(_operations.UnlockFile(fileName, offset, length, info));
     }
-    public NtStatus GetFileSecurity(string fileName, out FileSystemSecurity security, AccessControlSections sections, IDokanFileInfo info)
+    public NtStatus GetFileSecurity(string fileName, out FileSystemSecurity? security, AccessControlSections sections, IDokanFileInfo info)
     {
         using var track = TrackFile(info, fileName);
         return track.Result(_operations.GetFileSecurity(fileName, out security, sections, info));
