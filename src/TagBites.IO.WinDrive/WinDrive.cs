@@ -46,6 +46,11 @@ public sealed class WinDrive : IDisposable
     public WinDriveAccessDenyProcessCollection AccessDenyProcesses { get; } = new();
 
     /// <summary>
+    /// Gets a value indicating whether this instance has been disposed.
+    /// </summary>
+    public bool IsDisposed { get; private set; }
+
+    /// <summary>
     /// Get or sets whether the drive is mounted.
     /// </summary>
     public bool IsMounted
@@ -73,6 +78,8 @@ public sealed class WinDrive : IDisposable
     /// </summary>
     public void Mount()
     {
+        ThrowIfDisposed();
+
         if (IsMounted)
             return;
 
@@ -136,7 +143,22 @@ public sealed class WinDrive : IDisposable
             finally { _dokan = null; }
     }
 
-    void IDisposable.Dispose() => Dismount();
+    /// <summary>
+    /// Dismounts the drive and releases all resources used by this instance.
+    /// </summary>
+    public void Dispose()
+    {
+        if (IsDisposed)
+            return;
+
+        IsDisposed = true;
+        Dismount();
+    }
+    private void ThrowIfDisposed()
+    {
+        if (IsDisposed)
+            throw new ObjectDisposedException(null);
+    }
 
     private static string GetDefaultMountPoint()
     {
