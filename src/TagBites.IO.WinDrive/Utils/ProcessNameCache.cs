@@ -1,13 +1,11 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 
 namespace TagBites.IO.Utils;
 
 internal class ProcessNameCache
 {
-    private static readonly ProcessNameCache s_instance = new();
-
-    public static ProcessNameCache Instance => s_instance;
+    public static ProcessNameCache Instance { get; } = new();
 
     private readonly ConcurrentDictionary<int, string> _processes = new();
 

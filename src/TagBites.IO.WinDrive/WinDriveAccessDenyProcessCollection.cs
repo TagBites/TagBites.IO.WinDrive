@@ -3,13 +3,13 @@ using TagBites.IO.Utils;
 namespace TagBites.IO;
 
 /// <summary>
-/// Provides set of processes blocked by file system.
+/// Provides a set of processes blocked by the file system.
 /// </summary>
 [PublicAPI]
 public class WinDriveAccessDenyProcessCollection : HashSet<string>
 {
     /// <summary>
-    /// Gets or sets a value indicating whether check process name with case sensitive.
+    /// Gets or sets a value indicating whether process names are matched with case sensitivity.
     /// </summary>
     public bool IsCaseSensitive { get; set; }
 

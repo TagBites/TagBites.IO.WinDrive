@@ -193,7 +193,7 @@ internal class DokanOperations : IDokanOperations
         {
             if (!searchPattern.Contains('*') && directory.GetExistingLink(searchPattern) is { } link)
             {
-                files = new[] { CreateFileInformation(link) };
+                files = [CreateFileInformation(link)];
                 return DokanResult.Success;
             }
 
@@ -427,13 +427,13 @@ internal class DokanOperations : IDokanOperations
         totalFreeBytes = 0;
         return DokanResult.NotImplemented;
     }
-    public NtStatus GetVolumeInformation(out string volumeLabel, out FileSystemFeatures features, out string fileSystemName, out uint maximumComponentLength, IDokanFileInfo info)
+    public NtStatus GetVolumeInformation(out string volumeLabel, out DokanNet.FileSystemFeatures features, out string fileSystemName, out uint maximumComponentLength, IDokanFileInfo info)
     {
         volumeLabel = (Name ?? _root.Name).Replace("/", "") is var n && !string.IsNullOrEmpty(n) ? n : "Virtual Disk";
         fileSystemName = "NTFS";
         maximumComponentLength = 256;
 
-        features = FileSystemFeatures.None;
+        features = DokanNet.FileSystemFeatures.None;
 
         return DokanResult.Success;
     }

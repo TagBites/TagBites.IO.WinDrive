@@ -5,7 +5,7 @@ using DokanNet.Logging;
 namespace TagBites.IO;
 
 /// <summary>
-/// Allows to safely mount Windows drive, based on directory in any file system.
+/// Mounts a Windows drive backed by a directory in any file system.
 /// </summary>
 [PublicAPI]
 public sealed class WinDrive : IDisposable
@@ -15,36 +15,37 @@ public sealed class WinDrive : IDisposable
     private DokanInstance? _dokanInstance;
 
     /// <summary>
-    /// Drive name.
+    /// Gets or sets the name of the drive.
     /// </summary>
     public string? Name { get; set; }
     /// <summary>
-    /// Mount point as a driver letter like "V:\" or a folder path "C:\MyDrive" on a NTFS partition.
-    /// By default the letter "V" is used if available, if not then first free letter, starting from "Z".
+    /// Gets or sets the mount point, either a drive letter such as <c>V:\</c> or a folder path such as <c>C:\MyDrive</c> on an NTFS partition.
     /// </summary>
+    /// <remarks>The letter <c>V</c> is used when it is free, otherwise the first free letter counting down from <c>Z</c>.</remarks>
     public string? MountPoint { get; set; }
 
     /// <summary>
-    /// Indicates whether this drive will be read-only.
+    /// Gets or sets a value indicating whether the drive is read-only.
     /// </summary>
     public bool IsReadOnly { get; set; }
     /// <summary>
-    /// Use a single thread to process events. This is highly not recommended as can easily create a bottleneck.
+    /// Gets or sets a value indicating whether a single thread processes all events.
     /// </summary>
+    /// <remarks>A single thread easily becomes a bottleneck. Default: <c>false</c>.</remarks>
     public bool IsSingleThread { get; set; }
     /// <summary>
-    /// Is mount as network drive.
+    /// Gets or sets a value indicating whether the drive is mounted as a network drive.
     /// </summary>
     public bool IsNetworkDrive { get; set; }
 
     /// <summary>
-    /// Provides set of files blocked by file system.
+    /// Provides a set of files blocked by the file system.
     /// </summary>
-    public WinDriveAccessDenyFileCollection AccessDenyFiles { get; } = new();
+    public WinDriveAccessDenyFileCollection AccessDenyFiles { get; } = [];
     /// <summary>
-    /// Provides set of processes blocked by file system.
+    /// Provides a set of processes blocked by the file system.
     /// </summary>
-    public WinDriveAccessDenyProcessCollection AccessDenyProcesses { get; } = new();
+    public WinDriveAccessDenyProcessCollection AccessDenyProcesses { get; } = [];
 
     /// <summary>
     /// Gets a value indicating whether this instance has been disposed.
@@ -52,7 +53,7 @@ public sealed class WinDrive : IDisposable
     public bool IsDisposed { get; private set; }
 
     /// <summary>
-    /// Get or sets whether the drive is mounted.
+    /// Gets or sets a value indicating whether the drive is mounted.
     /// </summary>
     public bool IsMounted
     {
@@ -130,7 +131,7 @@ public sealed class WinDrive : IDisposable
         }
     }
     /// <summary>
-    /// Dismount the drive.
+    /// Dismounts the drive.
     /// </summary>
     public void Dismount()
     {
@@ -172,7 +173,7 @@ public sealed class WinDrive : IDisposable
             if (!letters.Contains(i))
                 return $"{i}:\\";
 
-        throw new IOException("No driver letter is available.");
+        throw new IOException("No drive letter is available.");
     }
 
     [DllImport("dokan2.dll", ExactSpelling = true)]

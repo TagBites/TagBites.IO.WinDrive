@@ -1,13 +1,13 @@
 namespace TagBites.IO;
 
 /// <summary>
-/// Provides set of files blocked by file system.
+/// Provides a set of files blocked by the file system.
 /// </summary>
 [PublicAPI]
 public class WinDriveAccessDenyFileCollection : HashSet<string>
 {
     /// <summary>
-    /// Gets or sets a value indicating whether check file name with case sensitive.
+    /// Gets or sets a value indicating whether file names are matched with case sensitivity.
     /// </summary>
     public bool IsCaseSensitive { get; set; }
 

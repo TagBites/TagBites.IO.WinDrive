@@ -11,7 +11,7 @@ internal class DokanTrackOperations : IDokanOperations
 {
     private readonly IDokanOperations _operations;
 
-    private readonly HashSet<string> _skipTrack = new() { "GetDiskFreeSpace", "GetVolumeInformation" };
+    private readonly HashSet<string> _skipTrack = ["GetDiskFreeSpace", "GetVolumeInformation"];
     private readonly ProcessNameCache _processNameCache = ProcessNameCache.Instance;
 
     public DokanTrackOperations(IDokanOperations operations) => _operations = operations;
@@ -33,7 +33,7 @@ internal class DokanTrackOperations : IDokanOperations
         using var track = Track(info);
         return track.Result(_operations.GetDiskFreeSpace(out freeBytesAvailable, out totalNumberOfBytes, out totalNumberOfFreeBytes, info));
     }
-    public NtStatus GetVolumeInformation(out string volumeLabel, out FileSystemFeatures features, out string fileSystemName, out uint maximumComponentLength, IDokanFileInfo info)
+    public NtStatus GetVolumeInformation(out string volumeLabel, out DokanNet.FileSystemFeatures features, out string fileSystemName, out uint maximumComponentLength, IDokanFileInfo info)
     {
         using var track = Track(info);
         return track.Result(_operations.GetVolumeInformation(out volumeLabel, out features, out fileSystemName, out maximumComponentLength, info));
