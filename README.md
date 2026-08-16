@@ -49,4 +49,4 @@ Because it wraps a regular `FileSystem`, any TagBites.IO-backed storage can be m
 
 - [Changelog](https://github.com/TagBites/TagBites.IO.WinDrive/blob/master/CHANGELOG.md)
 - [Security policy](https://github.com/TagBites/TagBites.IO.WinDrive/blob/master/SECURITY.md)
-- [License (MIT)](https://github.com/TagBites/TagBites.IO.WinDrive/blob/master/LICENSE.md)
+- [License (Apache-2.0)](https://github.com/TagBites/TagBites.IO.WinDrive/blob/master/LICENSE.md)

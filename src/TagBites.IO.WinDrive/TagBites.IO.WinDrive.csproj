@@ -11,15 +11,12 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-    <OutputType>Exe</OutputType>
-  </PropertyGroup>
-
   <!-- Package info -->
   <PropertyGroup>
     <Description>Mount any TagBites.IO file system - local disk, FTP, ZIP, Dropbox, S3, a virtual composed tree, etc. - as a real Windows drive letter, using Dokan.</Description>
     <PackageTags>file;files;filesystem;storage;mount;windows;drive;dokan</PackageTags>
     <PackageProjectUrl>https://www.tagbites.com/io</PackageProjectUrl>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
   </PropertyGroup>
 
   <!-- References -->
@@ -32,11 +29,6 @@
   <!-- Usings -->
   <ItemGroup>
     <Using Include="JetBrains.Annotations" />
-  </ItemGroup>
-
-  <!-- Code -->
-  <ItemGroup Condition="'$(Configuration)' != 'Debug'" >
-    <Compile Remove="Program.cs" />
   </ItemGroup>
 
 </Project>
